@@ -1,36 +1,23 @@
-def remove_implication(expr):
-    expr = expr.replace("->", "|")
-    return expr
+from nltk.sem.logic import Expression
+from nltk.sem.skolemize import skolemize
+
+def fol_to_cnf(formula):
+    expr = Expression.fromstring(formula)
+    result = skolemize(expr)
+    return result
 
 
-def move_negation(expr):
-    expr = expr.replace("~(~", "")
-    return expr
+# Main program
+print("\n\n")
 
+fol = input("Enter a First Order Logic expression: ")
 
-def distribute_or(expr):
-    while "&" in expr and "|" in expr:
-        expr = expr.replace("|(", "|")
-        break
-    return expr
+try:
+    result = fol_to_cnf(fol)
+    print("Original Expression:", fol)
+    print("After Skolemization:", result)
 
+except Exception as e:
+    print("Invalid expression:", e)
 
-def fol_to_cnf(expr):
-    print("Original FOL:", expr)
-
-    expr = remove_implication(expr)
-    print("After removing implication:", expr)
-
-    expr = move_negation(expr)
-    print("After moving negation:", expr)
-
-    expr = distribute_or(expr)
-    print("After distribution:", expr)
-
-    return expr
-
-fol = "(P(x) & Q(x)) -> R(x)"
-
-cnf = fol_to_cnf(fol)
-
-print("CNF:", cnf)
+print("\n\n")
